@@ -1,0 +1,262 @@
+{
+	"info": {
+		"_postman_id": "80c6a2f6-feb0-42d2-b7fd-fb7112fc95f3",
+		"name": "Bank Accounts API (Local)",
+		"description": "Collection generada a partir de tus endpoints locales.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "24259245",
+		"_collection_link": "https://lafisecrc.postman.co/workspace/LAFISE_CRC-Workspace~fb3c6695-967a-4369-842a-6809789d43a6/collection/24259245-80c6a2f6-feb0-42d2-b7fd-fb7112fc95f3?action=share&source=collection_link&creator=24259245"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 200-201', function () {",
+									"  pm.expect(pm.response.code).to.be.oneOf([200,201]);",
+									"});",
+									"pm.test('Tiempo < 3000ms', function () {",
+									"  pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"\",\n  \"password\": \"\",\n  \"fullName\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Registra un usuario."
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status 200', function () {",
+									"  pm.expect(pm.response.code).to.be.oneOf([200,201]);",
+									"});",
+									"pm.test('Tiempo < 3000ms', function () {",
+									"  pm.expect(pm.response.responseTime).to.be.below(3000);",
+									"});",
+									"// Intenta extraer un token con distintas convenciones",
+									"var json = {};",
+									"try { json = pm.response.json(); } catch(e) {}",
+									"var token = json.token || json.access_token || json.accessToken || (json.data && (json.data.token || json.data.accessToken));",
+									"if (token) {",
+									"  pm.environment.set('token', token);",
+									"  pm.test('Token guardado en {{token}}', function () { pm.expect(!!token).to.be.true; });",
+									"} else {",
+									"  console.log('No se encontró token en la respuesta.');",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"\",\n  \"password\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Autenticación de usuario. Guarda token si viene en la respuesta."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Accounts",
+			"item": [
+				{
+					"name": "GetAccountsUserAsync",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Status 200', function () { pm.expect(pm.response.code).to.equal(200); });",
+									"pm.test('Tiempo < 3000ms', function () { pm.expect(pm.response.responseTime).to.be.below(3000); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"string\",\n  \"email\": \"string\",\n  \"passwordHash\": \"string\",\n  \"passwordSalt\": \"string\",\n  \"fullName\": \"string\",\n  \"isActive\": \"string\",\n  \"createDatetime\": \"string\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/GetAccountsUserAsync",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"GetAccountsUserAsync"
+							]
+						},
+						"description": "Obtiene cuentas del usuario."
+					},
+					"response": []
+				},
+				{
+					"name": "GetTransactionsAsync",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Status 200', function () { pm.expect(pm.response.code).to.equal(200); });",
+									"pm.test('Tiempo < 3000ms', function () { pm.expect(pm.response.responseTime).to.be.below(3000); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"accountId\": \"string\",\n  \"page\": \"1\",\n  \"pageSize\": \"10\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/GetTransactionsAsync",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"GetTransactionsAsync"
+							]
+						},
+						"description": "Lista transacciones por cuenta con paginación."
+					},
+					"response": []
+				},
+				{
+					"name": "GetAccountsCreateTransferAsync",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Status 200/201', function () { pm.expect(pm.response.code).to.be.oneOf([200,201]); });",
+									"pm.test('Tiempo < 3000ms', function () { pm.expect(pm.response.responseTime).to.be.below(3000); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": \"string\",\n  \"fromAccountId\": \"string\",\n  \"toAccountId\": \"string\",\n  \"amount\": \"100.00\",\n  \"note\": \"Transfer demo\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/GetAccountsCreateTransferAsync",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"GetAccountsCreateTransferAsync"
+							]
+						},
+						"description": "Crea una transferencia entre cuentas."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "{{baseUrl}}"
+		}
+	]
+}
